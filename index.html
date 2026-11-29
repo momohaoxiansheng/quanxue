@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>《劝学》全词详注 · 逐词逐句互动译注</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --fg: #1c2430;
+      --muted: #606e80;
+      --border: #e2e7ee;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --secondary: #eef2f7;
+      --secondary-fg: #2b3648;
+      --success: #16a34a;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141c;
+        --card: #18202c;
+        --fg: #e8eef6;
+        --muted: #98a6ba;
+        --border: #2a3547;
+        --primary: #60a5fa;
+        --primary-fg: #0b1220;
+        --primary-soft: rgba(96, 165, 250, 0.16);
+        --secondary: #222d3d;
+        --secondary-fg: #d6e0ee;
+        --success: #4ade80;
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+    .sub-author {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .desc {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .pill {
+      font-size: 12px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg button {
+      border: 0;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--card);
+      color: var(--muted);
+    }
+    .seg button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+    .font-ctrl {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+    .font-ctrl button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+    .font-ctrl span {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 24px;
+      text-align: center;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 4px 10px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .swatch-key {
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+    }
+    .swatch-norm {
+      border-bottom: 2px dotted var(--muted);
+    }
+    .swatch-done {
+      border-bottom: 2px solid var(--success);
+    }
+    .para-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .para-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .para-summary {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .flow-text {
+      text-indent: 2em;
+      text-align: justify;
+      letter-spacing: 0.5px;
+    }
+    .fs-0 { font-size: 16px; line-height: 2.05; }
+    .fs-1 { font-size: 18px; line-height: 2.15; }
+    .fs-2 { font-size: 21px; line-height: 2.25; }
+    .fs-3 { font-size: 24px; line-height: 2.35; }
+    .word-btn {
+      display: inline;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      padding: 1px 2px;
+      margin: 0 0.5px;
+      border-radius: 4px;
+      cursor: pointer;
+      border-bottom: 1.5px dotted rgba(128, 140, 155, 0.5);
+      transition: background-color 0.14s ease, color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .word-btn:hover {
+      background: var(--primary-soft);
+      border-bottom-color: var(--primary);
+    }
+    .highlight-keys .word-btn.is-key {
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      font-weight: 500;
+    }
+    .word-btn.is-active {
+      background: var(--primary) !important;
+      color: var(--primary-fg) !important;
+      border-bottom-color: transparent !important;
+    }
+    .word-btn.is-visited:not(.is-active) {
+      border-bottom-style: solid;
+      border-bottom-color: var(--success);
+    }
+    .para-trans {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    .para-trans-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .sent-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sent-row:first-child { padding-top: 2px; }
+    .sent-row:last-child { padding-bottom: 2px; border-bottom: 0; }
+    .sent-trans {
+      margin-top: 6px;
+      padding-left: 10px;
+      border-left: 2.5px solid var(--primary);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .hidden { display: none !important; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 0;
+    }
+    /* 悬浮查词弹窗 */
+    .popover {
+      position: fixed;
+      z-index: 999;
+      width: min(92vw, 390px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 15px 16px;
+      animation: popIn 0.14s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pop-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .pop-word {
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .pop-pinyin {
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .pop-tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .pop-close {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .pop-close:hover { background: var(--secondary); color: var(--fg); }
+    .pop-body {
+      padding: 10px 0;
+    }
+    .pop-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .pop-meaning {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .pop-note-box {
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .pop-note-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .pop-note {
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    .pop-sent-wrap {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .pop-sent {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .pop-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .pop-nav {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pop-nav:disabled { opacity: 0.4; cursor: default; }
+    .pop-pos { color: var(--muted); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <h1>劝学<span class="sub-author">《荀子》· 全词详注版</span></h1>
+          <p class="desc">点击原文任意字词，立即弹出读音、词性、释义、详细注释与所在句译文。</p>
+        </div>
+        <div class="pill">已查词 <strong id="visitedCount">0</strong> / <span id="totalCount">0</span></div>
+      </div>
+      <div class="controls">
+        <div class="seg">
+          <button id="modeFlow" class="active">段落连读</button>
+          <button id="modeSentence">逐句对照</button>
+        </div>
+        <button id="toggleKeys" class="btn secondary">考点高亮：开</button>
+        <button id="toggleParaTrans" class="btn">显示段落译文</button>
+        <div class="font-ctrl">
+          <button id="fontMinus" title="缩小字号">A-</button>
+          <span id="fontLabel">大</span>
+          <button id="fontPlus" title="增大字号">A+</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="legend">
+      <span class="legend-item"><span class="swatch swatch-key"></span>重点考点词</span>
+      <span class="legend-item"><span class="swatch swatch-norm"></span>补充详注词（课本未注也可点查）</span>
+      <span class="legend-item"><span class="swatch swatch-done"></span>已点查</span>
+    </div>
+
+    <main id="content" class="highlight-keys"></main>
+
+    <footer>全文共 263 处独立词注 · 弹窗内可点「上一词 / 下一词」连续顺读</footer>
+  </div>
+
+  <div id="popover" class="popover hidden" role="dialog" aria-live="polite">
+    <div class="pop-head">
+      <div class="pop-title">
+        <span id="popWord" class="pop-word"></span>
+        <span id="popPinyin" class="pop-pinyin"></span>
+        <span id="popTag" class="pop-tag"></span>
+      </div>
+      <button id="popClose" class="pop-close" aria-label="关闭">×</button>
+    </div>
+    <div class="pop-body">
+      <div class="pop-label">本句释义</div>
+      <div id="popMeaning" class="pop-meaning"></div>
+      <div class="pop-note-box">
+        <div id="popNoteTitle" class="pop-note-title">详细注释</div>
+        <div id="popNote" class="pop-note"></div>
+      </div>
+      <div class="pop-sent-wrap">
+        <div class="pop-label">所在句译文</div>
+        <div id="popSentTrans" class="pop-sent"></div>
+      </div>
+    </div>
+    <div class="pop-foot">
+      <button id="popPrev" class="pop-nav">← 上一词</button>
+      <span id="popPos" class="pop-pos"></span>
+      <button id="popNext" class="pop-nav">下一词 →</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        id: 1,
+        title: "第一段 · 中心论点",
+        summary: "开门见山提出“学习不可以停止”的核心观点。",
+        sentences: [
+          {
+            trans: "有学问、有修养的人说：学习是不可以停止的。",
+            tokens: [
+              { t: "君子", p: "jūn zǐ", m: "有学问、有道德修养的人。", tag: "古今异义", key: true, note: "先秦初期多指贵族，此处荀子用来泛指德才兼备、有修养的人。" },
+              { t: "曰", p: "yuē", m: "说。", tag: "动词·补充注", note: "文言最常见的引出言论的动词，相当于现代汉语的“说、说道”。" },
+              "：",
+              { t: "学", p: "xué", m: "学习。", tag: "动词·补充注", note: "全文核心话题，在荀子思想中既指研读典籍，也指修养品德与向善实践。" },
+              { t: "不", p: "bù", m: "不，否定副词。", tag: "副词·补充注", note: "修饰后面的“可以”，表绝对否定。" },
+              { t: "可以", p: "kě yǐ", m: "能够、可以。", tag: "古今异义", key: true, note: "古汉语中“可”为能愿动词，“以”为介词，合用相当于“能够、可以”。" },
+              { t: "已", p: "yǐ", m: "停止。", tag: "重点实词", key: true, note: "常见文言义：停止、止息（如“死而后已”）。本句奠定全文“终身学习”的基调。" },
+              "。"
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "第二段 · 学习的意义",
+        summary: "连用五个比喻，论证学习能改变人的本质、提升智慧与品行。",
+        sentences: [
+          {
+            trans: "靛青是从蓝草中提取出来的，却比蓝草的颜色更深；冰是水凝结而成的，却比水更加寒冷。",
+            tokens: [
+              { t: "青", p: "qīng", m: "靛青，一种深蓝色染料。", tag: "重点实词", key: true, note: "名词，指从蓝草中提炼出的蓝色颜料。" },
+              "，",
+              { t: "取", p: "qǔ", m: "提取、取得。", tag: "动词·补充注", note: "动词，此处指通过加工提炼而获得。" },
+              { t: "之", p: "zhī", m: "它，代指靛青。", tag: "代词·补充注", note: "第三人称代词，作“取”的宾语，复指主语“青”。" },
+              { t: "于", p: "yú", m: "从。", tag: "关键虚词", key: true, note: "介词，引进动作来源，译为“从”。注意与后文表比较的“于（比）”区分。" },
+              { t: "蓝", p: "lán", m: "蓝草（蓼蓝）。", tag: "古今异义", key: true, note: "名词，古代一种可制取靛青染料的草本植物，非今义“蓝色”。" },
+              "，",
+              { t: "而", p: "ér", m: "却，可是。", tag: "关键虚词", key: true, note: "连词，表转折关系，强调提炼后的变化与超越。" },
+              { t: "青", p: "qīng", m: "颜色更深、更青。", tag: "形容词·补充注", note: "与句首名词“青（靛青）”不同，此处为形容词，表颜色深蓝。" },
+              { t: "于", p: "yú", m: "比。", tag: "关键虚词", key: true, note: "介词，放在形容词后引出比较对象，构成状语后置（于蓝青）。" },
+              { t: "蓝", p: "lán", m: "蓝草。", tag: "名词·补充注", note: "比较的对象，比喻未经学习的原始状态。" },
+              "；",
+              { t: "冰", p: "bīng", m: "冰块。", tag: "名词·补充注", note: "喻指经过学习提升后的境界。" },
+              "，",
+              { t: "水", p: "shuǐ", m: "水。", tag: "名词·补充注", note: "作“为”的主语，喻指原本的资质。" },
+              { t: "为", p: "wéi", m: "凝结成、做成。", tag: "动词·补充注", note: "动词，读二声 wéi，指水经过低温变化形成冰。" },
+              { t: "之", p: "zhī", m: "它，代指冰。", tag: "代词·补充注", note: "代词作宾语，回指句首的“冰”。" },
+              "，",
+              { t: "而", p: "ér", m: "却。", tag: "关键虚词", key: true, note: "连词，表转折，突出冰比水更冷的质变。" },
+              { t: "寒", p: "hán", m: "寒冷。", tag: "形容词·补充注", note: "形容词作谓语，与后文“于水”构成比较句。" },
+              { t: "于", p: "yú", m: "比。", tag: "关键虚词", key: true, note: "介词，表比较，介宾短语“于水”后置作状语。" },
+              { t: "水", p: "shuǐ", m: "水。", tag: "名词·补充注", note: "比较对象，与“青出于蓝”构成并列设喻。" },
+              "。"
+            ]
+          },
+          {
+            trans: "木材笔直得合乎木匠取直用的墨线，如果用火烘烤使它弯曲做成车轮，它的弯曲程度就合乎圆规的标准。",
+            tokens: [
+              { t: "木", p: "mù", m: "木材。", tag: "名词·补充注", note: "泛指天然生长的木料，比喻人的原有本性。" },
+              { t: "直", p: "zhí", m: "笔直。", tag: "形容词·补充注", note: "形容木材原本笔直的状态。" },
+              { t: "中", p: "zhòng", m: "符合、合乎。", tag: "重点实词", key: true, note: "动词，读四声 zhòng，常考读音与词义（如“百发百中”）。" },
+              { t: "绳", p: "shéng", m: "墨线。", tag: "名词·补充注", note: "木匠拉紧弹画直线的沾墨细绳，用来衡量是否笔直。" },
+              "，",
+              { t: "輮", p: "róu", m: "用火烘烤木材使其弯曲。", tag: "通假字", key: true, note: "通“煣”，使动用法；部分教材印刷作“𫐓”，古代造车轮的工艺。" },
+              { t: "以为", p: "yǐ wéi", m: "把它做成。", tag: "古今异义", key: true, note: "“以（之）为”的省略结构（把木材做成），不可按今义误译为“认为”。" },
+              { t: "轮", p: "lún", m: "车轮。", tag: "名词·补充注", note: "弯曲成型后的木质车轮，喻指后天改造的成果。" },
+              "，",
+              { t: "其", p: "qí", m: "它的。", tag: "代词·补充注", note: "第三人称领属代词，指代做成的车轮。" },
+              { t: "曲", p: "qū", m: "弯曲的弧度。", tag: "词类活用", key: true, note: "形容词活用作名词，指车轮弯曲的形状与弧度。" },
+              { t: "中", p: "zhòng", m: "符合、合乎。", tag: "重点实词", key: true, note: "读 zhòng，与前文“中绳”呼应。" },
+              { t: "规", p: "guī", m: "圆规。", tag: "名词·补充注", note: "古代画圆的校正工具，常与“矩（画方）”并称“规矩”。" },
+              "。"
+            ]
+          },
+          {
+            trans: "即使又被晒干了，也不会再恢复笔直，这是用火烘烤弯曲使它变成这样的。",
+            tokens: [
+              { t: "虽", p: "suī", m: "即使、纵使。", tag: "关键虚词", key: true, note: "连词，表假设让步（并非现代汉语常见的既成事实“虽然”）。" },
+              { t: "有", p: "yòu", m: "又、再次。", tag: "通假字", key: true, note: "通“又”，读 yòu，副词，表示情况再次发生。" },
+              { t: "槁暴", p: "gǎo pù", m: "枯干、晒干。", tag: "重点实词", key: true, note: "槁（gǎo）：枯干；暴（pù）：通“曝”，日晒。注意两字读音。" },
+              "，",
+              { t: "不", p: "bù", m: "不。", tag: "副词·补充注", note: "否定副词，修饰“复挺”。" },
+              { t: "复", p: "fù", m: "再、重新。", tag: "副词·补充注", note: "副词，表示恢复原状，译为“再、又”。" },
+              { t: "挺", p: "tǐng", m: "笔直、伸直。", tag: "重点实词", key: true, note: "形容词作动词，意为“重新变得笔直”。" },
+              { t: "者", p: "zhě", m: "……的原因。", tag: "助词·补充注", note: "与句末“也”配合构成“……者，……也”的因果判断句。" },
+              "，",
+              { t: "輮", p: "róu", m: "用火烘烤弯曲的加工。", tag: "名词·补充注", note: "此处用作主语，指代前文所说的火烤弯曲工艺。" },
+              { t: "使", p: "shǐ", m: "让、使得。", tag: "动词·补充注", note: "兼语动词，引出结果“之然”。" },
+              { t: "之", p: "zhī", m: "它（木材）。", tag: "代词·补充注", note: "代指被烘烤成轮的木材。" },
+              { t: "然", p: "rán", m: "这样、如此。", tag: "代词·补充注", note: "指示代词，代指“虽有槁暴，不复挺”的状态。" },
+              { t: "也", p: "yě", m: "语气助词（表判断）。", tag: "助词·补充注", note: "与前文“者”呼应，表肯定判断与解释原因，可不译。" },
+              "。"
+            ]
+          },
+          {
+            trans: "所以木材经过墨线比量就能变直，金属刀具拿到磨刀石上去磨就会锋利；君子广泛地学习并且每天多次反省检验自己，就会智慧明达而且行为没有过失了。",
+            tokens: [
+              { t: "故", p: "gù", m: "所以、因此。", tag: "连词·补充注", note: "因果连词，承接上文比喻，引出总结性推论。" },
+              { t: "木", p: "mù", m: "木材。", tag: "名词·补充注", note: "再次以木作喻。" },
+              { t: "受", p: "shòu", m: "经受、经过。", tag: "动词·补充注", note: "动词，接受墨线的检验与校正。" },
+              { t: "绳", p: "shéng", m: "墨线。", tag: "名词·补充注", note: "木匠用以取直的墨线，喻指礼法与规矩。" },
+              { t: "则", p: "zé", m: "就、就会。", tag: "连词·补充注", note: "连词，表条件与结果的顺承关系。" },
+              { t: "直", p: "zhí", m: "变直。", tag: "形容词·补充注", note: "形容词作谓语，喻指人的品行端正。" },
+              "，",
+              { t: "金", p: "jīn", m: "金属制成的刀斧等。", tag: "古今异义", key: true, note: "古代“金”泛指青铜、铁等金属或其制品，不专指黄金。" },
+              { t: "就", p: "jiù", m: "接近、靠近。", tag: "重点实词", key: true, note: "动词，此处指把金属刀具拿到磨刀石上去磨。" },
+              { t: "砺", p: "lì", m: "磨刀石。", tag: "重点实词", key: true, note: "名词，粗磨石称“砺”，细磨石称“砥”（如“砥砺前行”）。" },
+              { t: "则", p: "zé", m: "就。", tag: "连词·补充注", note: "连词，表顺承结果。" },
+              { t: "利", p: "lì", m: "锋利。", tag: "形容词·补充注", note: "形容词，指刀斧锐利，喻指人的才智敏锐。" },
+              "，",
+              { t: "君子", p: "jūn zǐ", m: "有学问、有修养的人。", tag: "名词·补充注", note: "由物及人，落脚到君子的修身学习。" },
+              { t: "博", p: "bó", m: "广泛地。", tag: "副词·补充注", note: "形容词作状语修饰“学”，与今义合成词“博学（学识广博）”不同。" },
+              { t: "学", p: "xué", m: "学习。", tag: "动词·补充注", note: "与“博”合用为偏正短语“广泛地学习”。" },
+              { t: "而", p: "ér", m: "并且、而且。", tag: "关键虚词", key: true, note: "连词，表递进关系：不仅广泛学习，还要每日自省。" },
+              { t: "日", p: "rì", m: "每天、每日。", tag: "词类活用", key: true, note: "名词作状语，表动作发生的频率，译为“每天”。" },
+              { t: "参", p: "cān", m: "检验、查验。", tag: "重点实词", key: true, note: "读 cān（一说读 sān，意为“多次”），教材主注为“检验”。" },
+              { t: "省", p: "xǐng", m: "省察、反省。", tag: "重点实词", key: true, note: "读 xǐng，自我检查对照（如“吾日三省吾身”）。" },
+              { t: "乎", p: "hū", m: "对、于。", tag: "关键虚词", key: true, note: "介词，相当于“于”，与“己”构成介宾短语后置（对自己检验省察）。" },
+              { t: "己", p: "jǐ", m: "自己。", tag: "代词·补充注", note: "反身代词，指代君子自身。" },
+              "，",
+              { t: "则", p: "zé", m: "那么、就会。", tag: "连词·补充注", note: "连词，引出“博学而日参省”的必然结果。" },
+              { t: "知", p: "zhì", m: "智慧、见识。", tag: "通假字", key: true, note: "通“智”，读 zhì，名词作主语。" },
+              { t: "明", p: "míng", m: "明达、通透。", tag: "形容词·补充注", note: "形容词作谓语，指头脑清醒、洞明事理。" },
+              { t: "而", p: "ér", m: "并且、而且。", tag: "连词·补充注", note: "连词，表并列关系，连接“知明”与“行无过”。" },
+              { t: "行", p: "xíng", m: "行为、举止。", tag: "名词·补充注", note: "读 xíng，名词，指日常言行实践。" },
+              { t: "无", p: "wú", m: "没有。", tag: "动词·补充注", note: "否定性动词，意为“不存在、没有”。" },
+              { t: "过", p: "guò", m: "过错、过失。", tag: "名词·补充注", note: "名词作“无”的宾语。" },
+              { t: "矣", p: "yǐ", m: "了。", tag: "助词·补充注", note: "句末语气助词，表陈述肯定语气，增强收束感。" },
+              "。"
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "第三段 · 学习的作用",
+        summary: "通过登高、顺风、借车马、借舟楫等日常经验，阐明学习重在“善假于物”。",
+        sentences: [
+          {
+            trans: "我曾经整天苦思冥想，却比不上片刻学习所获得的收获；我曾经踮起脚后跟向远处眺望，却比不上登上高处看得广阔。",
+            tokens: [
+              { t: "吾", p: "wú", m: "我。", tag: "代词·补充注", note: "第一人称代词，此处为荀子自称。" },
+              { t: "尝", p: "cháng", m: "曾经。", tag: "重点实词", key: true, note: "时间副词，文言高频词，表示过去发生过某事。" },
+              { t: "终日", p: "zhōng rì", m: "整天、一整天。", tag: "名词·补充注", note: "时间名词作状语，极言空想耗费时间之久。" },
+              { t: "而", p: "ér", m: "（表修饰，可不译）。", tag: "关键虚词", key: true, note: "连词，连接状语“终日”与中心动词“思”。" },
+              { t: "思", p: "sī", m: "思考、空想。", tag: "动词·补充注", note: "此处特指脱离学习的冥思苦想。" },
+              { t: "矣", p: "yǐ", m: "语气助词（表停顿）。", tag: "助词·补充注", note: "用于句中停顿，加强感叹与对比语气。" },
+              "，",
+              { t: "不如", p: "bù rú", m: "比不上。", tag: "动词·补充注", note: "固定动词短语，表示比较后前者逊于后者。" },
+              { t: "须臾", p: "xū yú", m: "片刻、极短的时间。", tag: "重点实词", key: true, note: "时间名词，与前文“终日”形成鲜明的时间反差。" },
+              { t: "之", p: "zhī", m: "的。", tag: "助词·补充注", note: "结构助词，连接定语“须臾”和中心语“所学”。" },
+              { t: "所", p: "suǒ", m: "……的东西（所字结构）。", tag: "关键虚词", key: true, note: "与动词“学”组成名词性短语“所学”，指学习得到的知识收获。" },
+              { t: "学", p: "xué", m: "学习。", tag: "动词·补充注", note: "动词，与“所”结合表学习的内容。" },
+              { t: "也", p: "yě", m: "语气助词。", tag: "助词·补充注", note: "句末语气词，表肯定判断语气。" },
+              "；",
+              { t: "吾", p: "wú", m: "我。", tag: "代词·补充注", note: "第一人称代词，与前句构成对称排比。" },
+              { t: "尝", p: "cháng", m: "曾经。", tag: "副词·补充注", note: "时间副词，曾经。" },
+              { t: "跂", p: "qì", m: "踮起脚后跟。", tag: "重点实词", key: true, note: "动词，读 qì（足字旁），形象写出凭自身条件努力远望的样子。" },
+              { t: "而", p: "ér", m: "（表修饰，可不译）。", tag: "关键虚词", key: true, note: "连词，修饰动词“望”，表望的姿态。" },
+              { t: "望", p: "wàng", m: "向远处看。", tag: "动词·补充注", note: "动词，远眺。" },
+              { t: "矣", p: "yǐ", m: "语气助词。", tag: "助词·补充注", note: "表句中停顿与陈述。" },
+              "，",
+              { t: "不如", p: "bù rú", m: "比不上。", tag: "动词·补充注", note: "表比较，引出更优方式。" },
+              { t: "登", p: "dēng", m: "登上。", tag: "动词·补充注", note: "动词，攀登、站上。" },
+              { t: "高", p: "gāo", m: "高处。", tag: "词类活用", key: true, note: "形容词活用作名词，作“登”的宾语，指高大的地方。" },
+              { t: "之", p: "zhī", m: "的（或取消句子独立性）。", tag: "助词·补充注", note: "结构助词，连接“登高”与“博见”。" },
+              { t: "博", p: "bó", m: "宽广、广阔地。", tag: "副词·补充注", note: "形容词作状语修饰“见”，意为看得广。" },
+              { t: "见", p: "jiàn", m: "看见、视野。", tag: "动词·补充注", note: "动词（此处偏指视觉范围），“博见”即见得广。" },
+              { t: "也", p: "yě", m: "语气助词。", tag: "助词·补充注", note: "表陈述语气，收束全句。" },
+              "。"
+            ]
+          },
+          {
+            trans: "登上高处招手，手臂并没有加长，但远处的人也能看见；顺着风向呼喊，声音并没有变得更劲疾，但听的人却能听得很清楚。",
+            tokens: [
+              { t: "登", p: "dēng", m: "登上。", tag: "动词·补充注", note: "承接上句“登高”，进一步展开设喻。" },
+              { t: "高", p: "gāo", m: "高处。", tag: "词类活用", key: true, note: "形容词作名词，高处。" },
+              { t: "而", p: "ér", m: "（表顺承或修饰）。", tag: "连词·补充注", note: "连接“登高”与“招”两个动作。" },
+              { t: "招", p: "zhāo", m: "招手。", tag: "动词·补充注", note: "动词，挥手示意。" },
+              "，",
+              { t: "臂", p: "bì", m: "手臂。", tag: "名词·补充注", note: "人体部位，喻指人自身的固有能力。" },
+              { t: "非", p: "fēi", m: "并非、不是。", tag: "副词·补充注", note: "否定副词，表委婉否定。" },
+              { t: "加", p: "jiā", m: "增加、变得更。", tag: "副词·补充注", note: "副词，表示程度或长度的增加。" },
+              { t: "长", p: "cháng", m: "长。", tag: "形容词·补充注", note: "形容词，指手臂长度。" },
+              { t: "也", p: "yě", m: "语气助词。", tag: "助词·补充注", note: "表句中停顿，与下句形成转折呼应。" },
+              "，",
+              { t: "而", p: "ér", m: "却、但是。", tag: "关键虚词", key: true, note: "连词，表转折，突出借助高处后的显著效果。" },
+              { t: "见", p: "jiàn", m: "看见。", tag: "动词·补充注", note: "与“者”合用指看见招手的人。" },
+              { t: "者", p: "zhě", m: "……的人。", tag: "代词·补充注", note: "助词/代词，附在动词后指代人。" },
+              { t: "远", p: "yuǎn", m: "（在）远处（也能看见）。", tag: "重点实词", key: true, note: "形容词作谓语，意为远处的人都能看得见。" },
+              "；",
+              { t: "顺", p: "shùn", m: "顺着、沿着。", tag: "动词·补充注", note: "动词，顺应风吹的方向。" },
+              { t: "风", p: "fēng", m: "风向、风势。", tag: "名词·补充注", note: "喻指可借用的客观条件。" },
+              { t: "而", p: "ér", m: "（表修饰）。", tag: "连词·补充注", note: "连接状语“顺风”与动词“呼”。" },
+              { t: "呼", p: "hū", m: "呼喊。", tag: "动词·补充注", note: "动词，大声喊叫。" },
+              "，",
+              { t: "声", p: "shēng", m: "声音。", tag: "名词·补充注", note: "指人发出的嗓音。" },
+              { t: "非", p: "fēi", m: "并非、不是。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "加", p: "jiā", m: "更加、变得更。", tag: "副词·补充注", note: "副词，表程度加深。" },
+              { t: "疾", p: "jí", m: "劲疾、强猛宏大。", tag: "重点实词", key: true, note: "古义常指快、猛、强（此处形容声音洪亮有力），而非“生病”。" },
+              { t: "也", p: "yě", m: "语气助词。", tag: "助词·补充注", note: "表停顿语气。" },
+              "，",
+              { t: "而", p: "ér", m: "却、可是。", tag: "关键虚词", key: true, note: "连词，表转折。" },
+              { t: "闻", p: "wén", m: "听到、听见。", tag: "古今异义", key: true, note: "古义多指用耳朵“听见”，今义多指用鼻子“嗅”。" },
+              { t: "者", p: "zhě", m: "……的人。", tag: "代词·补充注", note: "“闻者”即听到声音的人。" },
+              { t: "彰", p: "zhāng", m: "清楚、清晰。", tag: "重点实词", key: true, note: "形容词，指声音传得清楚明白（如“相得益彰”）。" },
+              "。"
+            ]
+          },
+          {
+            trans: "借助车马的人，并不是脚特别善于奔走，却能到达千里之外；借助船只和船桨的人，并不是善于游泳，却能横渡大江大河。",
+            tokens: [
+              { t: "假", p: "jiǎ", m: "借助、利用。", tag: "重点实词", key: true, note: "动词，高频考点义“借助”（如“狐假虎威”），与“善假于物”呼应。" },
+              { t: "舆", p: "yú", m: "车厢、车子。", tag: "重点实词", key: true, note: "本义指车厢，泛指车辆。" },
+              { t: "马", p: "mǎ", m: "马匹。", tag: "名词·补充注", note: "“舆马”合指车马交通工具，此处偏指车子。" },
+              { t: "者", p: "zhě", m: "……的人。", tag: "代词·补充注", note: "指代借助车马出行的人。" },
+              "，",
+              { t: "非", p: "fēi", m: "并不是。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "利", p: "lì", m: "敏捷、善于（奔走）。", tag: "重点实词", key: true, note: "形容词，意为敏捷、快速，“利足”即脚力矫健、善于奔跑。" },
+              { t: "足", p: "zú", m: "脚、步履。", tag: "名词·补充注", note: "指人的双脚。" },
+              { t: "也", p: "yě", m: "语气助词。", tag: "助词·补充注", note: "表停顿。" },
+              "，",
+              { t: "而", p: "ér", m: "却。", tag: "关键虚词", key: true, note: "连词，表转折。" },
+              { t: "致", p: "zhì", m: "到达。", tag: "重点实词", key: true, note: "动词，意为达到、到达（区别于“至”）。" },
+              { t: "千里", p: "qiān lǐ", m: "千里之外。", tag: "数量词·补充注", note: "虚指极远的距离。" },
+              "；",
+              { t: "假", p: "jiǎ", m: "借助。", tag: "重点实词", key: true, note: "动词，借助。" },
+              { t: "舟", p: "zhōu", m: "船只。", tag: "名词·补充注", note: "水上交通工具。" },
+              { t: "楫", p: "jí", m: "船桨。", tag: "名词·补充注", note: "读 jí，划船用的短桨，“舟楫”合指船只。" },
+              { t: "者", p: "zhě", m: "……的人。", tag: "代词·补充注", note: "指代乘船渡水的人。" },
+              "，",
+              { t: "非", p: "fēi", m: "并不是。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "能", p: "néng", m: "善于、会。", tag: "能愿动词·补充注", note: "此处作动词/能愿动词，表具备某种本领。" },
+              { t: "水", p: "shuǐ", m: "游泳、游水。", tag: "词类活用", key: true, note: "名词活用作动词，受前面能愿动词“能”修饰，意为“游泳”。" },
+              { t: "也", p: "yě", m: "语气助词。", tag: "助词·补充注", note: "表停顿。" },
+              "，",
+              { t: "而", p: "ér", m: "却。", tag: "关键虚词", key: true, note: "连词，表转折。" },
+              { t: "绝", p: "jué", m: "横渡、渡过。", tag: "重点实词", key: true, note: "动词，“绝”的特殊义项：横渡江河。" },
+              { t: "江", p: "jiāng", m: "长江（泛指大江）。", tag: "名词·补充注", note: "先秦两汉时“江”专指长江，此处与“河”连用泛指大川。" },
+              { t: "河", p: "hé", m: "黄河（泛指大河）。", tag: "名词·补充注", note: "先秦时“河”专指黄河。" },
+              "。"
+            ]
+          },
+          {
+            trans: "君子的天性跟一般人并没有什么差别，只是他们善于借助外物罢了。",
+            tokens: [
+              { t: "君子", p: "jūn zǐ", m: "有学问、有修养的人。", tag: "名词·补充注", note: "本段收束主语，由比喻回归议论主题。" },
+              { t: "生", p: "xìng", m: "天性、资质。", tag: "通假字", key: true, note: "通“性”，读 xìng，指与生俱来的天赋资质。" },
+              { t: "非", p: "fēi", m: "不是、没有。", tag: "副词·补充注", note: "表否定判断。" },
+              { t: "异", p: "yì", m: "差别、不同。", tag: "形容词·补充注", note: "指与普通人相比并无特别之处。" },
+              { t: "也", p: "yě", m: "语气助词。", tag: "助词·补充注", note: "表句中停顿。" },
+              "，",
+              { t: "善", p: "shàn", m: "善于、擅长。", tag: "形容词·补充注", note: "形容词作动词，擅长于。" },
+              { t: "假", p: "jiǎ", m: "借助。", tag: "重点实词", key: true, note: "动词，借助。" },
+              { t: "于", p: "yú", m: "（引出对象，可不译）。", tag: "介词·补充注", note: "介词，引入借助的对象“物”。" },
+              { t: "物", p: "wù", m: "外物（各种客观条件与知识）。", tag: "重点实词", key: true, note: "既指具体工具，更喻指书本知识、师友指导与社会礼法。" },
+              { t: "也", p: "yě", m: "语气助词（表判断）。", tag: "助词·补充注", note: "表肯定判断语气，点明全段核心结论。" },
+              "。"
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "第四段 · 学习的方法与态度",
+        summary: "正反对比，论证学习必须注重积累、坚持不懈、用心专一。",
+        sentences: [
+          {
+            trans: "堆积泥土成为高山，风雨就会从这里兴起；汇积水流成为深渊，蛟龙就会在这里生长；积累善行养成高尚的品德，非凡的智慧自然就能获得，圣人的心怀也就具备了。",
+            tokens: [
+              { t: "积", p: "jī", m: "堆积、积累。", tag: "动词·补充注", note: "连用三个“积”字形成排比，突出积累的重要性。" },
+              { t: "土", p: "tǔ", m: "泥土。", tag: "名词·补充注", note: "喻指点滴细微的知识。" },
+              { t: "成", p: "chéng", m: "形成、成为。", tag: "动词·补充注", note: "表积累带来的质变结果。" },
+              { t: "山", p: "shān", m: "高山。", tag: "名词·补充注", note: "喻指宏大的学问根基。" },
+              "，",
+              { t: "风雨", p: "fēng yǔ", m: "风和雨。", tag: "名词·补充注", note: "古人认为高山能凝聚云气而生风雨。" },
+              { t: "兴", p: "xīng", m: "兴起、产生。", tag: "动词·补充注", note: "动词，发生、兴起。" },
+              { t: "焉", p: "yān", m: "在这里（于此）。", tag: "关键虚词", key: true, note: "兼词，相当于介宾短语“于此”（在这里）。" },
+              "；",
+              { t: "积", p: "jī", m: "汇积、蓄积。", tag: "动词·补充注", note: "动词，积累汇集。" },
+              { t: "水", p: "shuǐ", m: "水流。", tag: "名词·补充注", note: "喻指日积月累的功夫。" },
+              { t: "成", p: "chéng", m: "成为、形成。", tag: "动词·补充注", note: "动词，形成。" },
+              { t: "渊", p: "yuān", m: "深渊、深潭。", tag: "名词·补充注", note: "深水处，喻指深厚的学养。" },
+              "，",
+              { t: "蛟龙", p: "jiāo lóng", m: "蛟龙。", tag: "名词·补充注", note: "古代传说中栖息于深渊的神异水兽。" },
+              { t: "生", p: "shēng", m: "生长、栖息。", tag: "动词·补充注", note: "动词，产生、生长。" },
+              { t: "焉", p: "yān", m: "在这里（于此）。", tag: "关键虚词", key: true, note: "兼词，相当于“于此”，与前句“兴焉”用法相同。" },
+              "；",
+              { t: "积", p: "jī", m: "积累。", tag: "动词·补充注", note: "由自然界推及人类道德修养。" },
+              { t: "善", p: "shàn", m: "善行、好事。", tag: "词类活用", key: true, note: "形容词活用作名词，指美好的德行与善举。" },
+              { t: "成", p: "chéng", m: "养成、成就。", tag: "动词·补充注", note: "动词，修成。" },
+              { t: "德", p: "dé", m: "高尚的品德。", tag: "名词·补充注", note: "指高尚的道德境界。" },
+              "，",
+              { t: "而", p: "ér", m: "就、于是。", tag: "连词·补充注", note: "连词，表顺承关系。" },
+              { t: "神明", p: "shén míng", m: "非凡的智慧。", tag: "古今异义", key: true, note: "此处指通明透彻的最高智慧与精神境界，而非“神灵”。" },
+              { t: "自", p: "zì", m: "自然、自然而然地。", tag: "副词·补充注", note: "副词，水到渠成之意。" },
+              { t: "得", p: "dé", m: "获得、具备。", tag: "动词·补充注", note: "动词，得到。" },
+              "，",
+              { t: "圣心", p: "shèng xīn", m: "圣人的心怀。", tag: "名词·补充注", note: "儒家理想中圣人所具备的仁智心境。" },
+              { t: "备", p: "bèi", m: "具备、完备。", tag: "动词·补充注", note: "动词，齐全、具备。" },
+              { t: "焉", p: "yān", m: "了（语气助词）。", tag: "关键虚词", key: true, note: "注意辨析：此处“焉”为句末语气助词，不同于前面两处表“于此”的兼词！" },
+              "。"
+            ]
+          },
+          {
+            trans: "所以不积累一步半步的行程，就没有办法到达千里之外；不汇集细小的水流，就没有办法形成江海。",
+            tokens: [
+              { t: "故", p: "gù", m: "所以、因此。", tag: "连词·补充注", note: "因果连词，从正面转入反面论证。" },
+              { t: "不", p: "bù", m: "不。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "积", p: "jī", m: "积累。", tag: "动词·补充注", note: "动词，累积。" },
+              { t: "跬步", p: "kuǐ bù", m: "半步、一步。", tag: "重点实词", key: true, note: "古代称跨出一脚为“跬”（kuǐ），跨出两脚为“步”，喻指极小的积累。" },
+              "，",
+              { t: "无以", p: "wú yǐ", m: "没有用来……的（办法），无从。", tag: "特殊句式", key: true, note: "文言固定结构“无以 + 动词”，表缺乏达成某目标的条件或办法。" },
+              { t: "至", p: "zhì", m: "到达。", tag: "动词·补充注", note: "动词，到、抵达。" },
+              { t: "千里", p: "qiān lǐ", m: "千里之外。", tag: "数量词·补充注", note: "喻指远大目标。" },
+              "；",
+              { t: "不", p: "bù", m: "不。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "积", p: "jī", m: "汇集、积累。", tag: "动词·补充注", note: "动词，蓄积。" },
+              { t: "小", p: "xiǎo", m: "细小的。", tag: "形容词·补充注", note: "修饰“流”，喻指零星知识。" },
+              { t: "流", p: "liú", m: "水流、溪流。", tag: "名词·补充注", note: "动词活用/名词化为“水流”。" },
+              "，",
+              { t: "无以", p: "wú yǐ", m: "没有办法。", tag: "特殊句式", key: true, note: "同上，固定句式“没有用来……的办法”。" },
+              { t: "成", p: "chéng", m: "形成、汇成。", tag: "动词·补充注", note: "动词，构成。" },
+              { t: "江", p: "jiāng", m: "大江。", tag: "名词·补充注", note: "与“海”并称，喻指浩瀚学问。" },
+              { t: "海", p: "hǎi", m: "大海。", tag: "名词·补充注", note: "喻指博大深广的成就。" },
+              "。"
+            ]
+          },
+          {
+            trans: "骏马纵身一跃，跨不出十步远；劣马拉车走十天，它的成功在于坚持不停歇。",
+            tokens: [
+              { t: "骐骥", p: "qí jì", m: "骏马、千里马。", tag: "重点实词", key: true, note: "比喻天资聪颖的人。" },
+              { t: "一", p: "yī", m: "一次、一下。", tag: "数词·补充注", note: "数词作状语，表动作只有一次、缺乏持续。" },
+              { t: "跃", p: "yuè", m: "跳跃。", tag: "动词·补充注", note: "动词，纵身一跳。" },
+              "，",
+              { t: "不", p: "bù", m: "不。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "能", p: "néng", m: "能够（跨越）。", tag: "能愿动词·补充注", note: "后面省略动词“达/越”。" },
+              { t: "十", p: "shí", m: "十。", tag: "数词·补充注", note: "表较短的距离。" },
+              { t: "步", p: "bù", m: "步（古代长度单位）。", tag: "量词·补充注", note: "跨两脚为一步，十步表示很短的距离。" },
+              "；",
+              { t: "驽马", p: "nú mǎ", m: "劣马、跑不快的马。", tag: "重点实词", key: true, note: "与“骐骥”相对，比喻资质平庸的人。" },
+              { t: "十", p: "shí", m: "十天。", tag: "数词·补充注", note: "修饰“驾”，表示持续时间长。" },
+              { t: "驾", p: "jià", m: "马拉车走一天的行程。", tag: "重点实词", key: true, note: "量词/名词，“十驾”指劣马拉车坚持走十天也能走得很远。" },
+              "，",
+              { t: "功", p: "gōng", m: "功效、成功。", tag: "名词·补充注", note: "指取得的成绩与效果。" },
+              { t: "在", p: "zài", m: "在于。", tag: "动词·补充注", note: "动词，点明成功的关键所在。" },
+              { t: "不", p: "bù", m: "不。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "舍", p: "shě", m: "停止、止息。", tag: "重点实词", key: true, note: "动词，放弃、停下；“功在不舍”意为成功在于坚持不懈。" },
+              "。"
+            ]
+          },
+          {
+            trans: "雕刻一下就放弃，连腐朽的木头也刻不断；如果坚持不懈地雕刻下去，即使是坚硬的金属和石头也能雕出花纹。",
+            tokens: [
+              { t: "锲", p: "qiè", m: "雕刻。", tag: "重点实词", key: true, note: "动词，读 qiè，用刀刻物。" },
+              { t: "而", p: "ér", m: "就、却（表顺承/假设）。", tag: "连词·补充注", note: "连词，连接“锲”与“舍之”，带假设意味：如果刻一下就停。" },
+              { t: "舍", p: "shě", m: "停止、放弃。", tag: "重点实词", key: true, note: "动词，中途停手。" },
+              { t: "之", p: "zhī", m: "它（所刻之物）。", tag: "代词·补充注", note: "代词，指代正在雕刻的对象。" },
+              "，",
+              { t: "朽", p: "xiǔ", m: "腐朽的、烂掉的。", tag: "形容词·补充注", note: "极言木头之脆弱易断。" },
+              { t: "木", p: "mù", m: "木头。", tag: "名词·补充注", note: "喻指极其容易完成的任务。" },
+              { t: "不", p: "bù", m: "不能、不会。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "折", p: "zhé", m: "折断、刻断。", tag: "动词·补充注", note: "动词，此处含被动意味（不会被刻断）。" },
+              "；",
+              { t: "锲", p: "qiè", m: "雕刻。", tag: "重点实词", key: true, note: "与前句构成鲜明正反对比。" },
+              { t: "而", p: "ér", m: "并且、却（表修饰/转折）。", tag: "连词·补充注", note: "连词，刻下去而不停止。" },
+              { t: "不", p: "bù", m: "不。", tag: "副词·补充注", note: "否定副词。" },
+              { t: "舍", p: "shě", m: "停止、放弃。", tag: "重点实词", key: true, note: "动词，成语“锲而不舍”即出于此。" },
+              "，",
+              { t: "金", p: "jīn", m: "金属。", tag: "名词·补充注", note: "极言材质之坚硬。" },
+              { t: "石", p: "shí", m: "石头。", tag: "名词·补充注", note: "“金石”喻指极艰难的学问或事业。" },
+              { t: "可", p: "kě", m: "可以、能够。", tag: "能愿动词·补充注", note: "表可能性，后接被动意味的动词“镂”。" },
+              { t: "镂", p: "lòu", m: "雕刻（花纹）。", tag: "重点实词", key: true, note: "动词，原指在金属上精细雕刻。" },
+              "。"
+            ]
+          },
+          {
+            trans: "蚯蚓没有锋利的爪子和牙齿，也没有强健的筋骨，却能向上吃到泥土，向下喝到地下的泉水，这是因为它用心专一啊。",
+            tokens: [
+              { t: "蚓", p: "yǐn", m: "蚯蚓。", tag: "名词·补充注", note: "以弱小但专一的动物作正面比喻。" },
+              { t: "无", p: "wú", m: "没有。", tag: "动词·补充注", note: "动词，不具备。" },
+              { t: "爪牙", p: "zhǎo yá", m: "爪子和牙齿。", tag: "古今异义", key: true, note: "古义为中性词，指动物防卫觅食的爪与牙；今义多比喻坏人的帮凶。" },
+              { t: "之", p: "zhī", m: "（定语后置标志，不译）。", tag: "特殊句式", key: true, note: "“爪牙之利”是定语后置句，正常语序为“利之爪牙”（锋利的爪牙）。" },
+              { t: "利", p: "lì", m: "锋利。", tag: "形容词·补充注", note: "作“爪牙”的后置定语。" },
+              "，",
+              { t: "筋骨", p: "jīn gǔ", m: "筋脉和骨骼。", tag: "名词·补充注", note: "指强壮的体格条件。" },
+              { t: "之", p: "zhī", m: "（定语后置标志，不译）。", tag: "特殊句式", key: true, note: "“筋骨之强”是定语后置句，即“强之筋骨”（强健的筋骨）。" },
+              { t: "强", p: "qiáng", m: "强健、强壮。", tag: "形容词·补充注", note: "作“筋骨”的后置定语。" },
+              "，",
+              { t: "上", p: "shàng", m: "向上。", tag: "词类活用", key: true, note: "方位名词活用作状语，修饰动词“食”，表示动作方向。" },
+              { t: "食", p: "shí", m: "吃。", tag: "动词·补充注", note: "动词，吞食。" },
+              { t: "埃土", p: "āi tǔ", m: "泥土、尘土。", tag: "重点实词", key: true, note: "指地面上的细土。" },
+              "，",
+              { t: "下", p: "xià", m: "向下。", tag: "词类活用", key: true, note: "方位名词活用作状语，修饰动词“饮”，表示动作方向。" },
+              { t: "饮", p: "yǐn", m: "喝。", tag: "动词·补充注", note: "动词，饮用。" },
+              { t: "黄泉", p: "huáng quán", m: "地下的泉水。", tag: "古今异义", key: true, note: "此处为实指地下深处的泉水，并非今义所指的“阴间”。" },
+              "，",
+              { t: "用心", p: "yòng xīn", m: "因为心思。", tag: "古今异义", key: true, note: "“用”意为“因为”，“心”指心思；与今义“专心致志”词义结构不同。" },
+              { t: "一", p: "yī", m: "专一。", tag: "词类活用", key: true, note: "数词活用作形容词，意为“专一、不分散”。" },
+              { t: "也", p: "yě", m: "语气助词（表原因判断）。", tag: "助词·补充注", note: "收束全句，点明蚯蚓得以生存的原因。" },
+              "。"
+            ]
+          },
+          {
+            trans: "螃蟹有六条腿和两只大钳，但除了蛇和黄鳝的洞穴外，就没有可以藏身寄居的地方，这是因为它用心浮躁不专一啊。",
+            tokens: [
+              { t: "蟹", p: "xiè", m: "螃蟹。", tag: "名词·补充注", note: "以先天条件优越却浮躁的动物作反面比喻。" },
+              { t: "六", p: "liù", m: "六条（实际蟹有八足）。", tag: "数词·补充注", note: "螃蟹实际为八条步足加两螯，此处为古人误记或泛举偶成。" },
+              { t: "跪", p: "guì", m: "蟹腿、蟹足。", tag: "重点实词", key: true, note: "名词，古代特指螃蟹的步足。" },
+              { t: "而", p: "ér", m: "和、并且。", tag: "连词·补充注", note: "连词，表并列关系，连接“六跪”与“二螯”。" },
+              { t: "二", p: "èr", m: "两只。", tag: "数词·补充注", note: "数词，修饰“螯”。" },
+              { t: "螯", p: "áo", m: "蟹钳。", tag: "重点实词", key: true, note: "读 áo，螃蟹前面一对大夹子。" },
+              "，",
+              { t: "非", p: "fēi", m: "不是、除了。", tag: "副词·补充注", note: "否定副词，表排除条件（如果不是……就……）。" },
+              { t: "蛇", p: "shé", m: "蛇。", tag: "名词·补充注", note: "指会自行打洞的蛇类。" },
+              { t: "鳝", p: "shàn", m: "黄鳝。", tag: "名词·补充注", note: "读 shàn，善于钻穴栖息的鱼类。" },
+              { t: "之", p: "zhī", m: "的。", tag: "助词·补充注", note: "结构助词，表领属关系。" },
+              { t: "穴", p: "xué", m: "洞穴。", tag: "名词·补充注", note: "动物栖身的洞窟。" },
+              { t: "无", p: "wú", m: "没有。", tag: "动词·补充注", note: "与“可”连用，表示没有能够……的。" },
+              { t: "可", p: "kě", m: "可以、能够。", tag: "能愿动词·补充注", note: "修饰动词“寄托”。" },
+              { t: "寄托", p: "jì tuō", m: "藏身、容身。", tag: "古今异义", key: true, note: "古义指身体栖息容身之处；今义多指把情感、希望托付给某人或某物。" },
+              { t: "者", p: "zhě", m: "……的地方（或引出原因）。", tag: "助词·补充注", note: "与句末“也”呼应，既指容身之所，也构成因果判断句式。" },
+              "，",
+              { t: "用心", p: "yòng xīn", m: "因为心思。", tag: "古今异义", key: true, note: "与前句“用心一也”呼应，同为“因为心思”。" },
+              { t: "躁", p: "zào", m: "浮躁、不专一。", tag: "重点实词", key: true, note: "形容词，与“一（专一）”形成鲜明对比，收束全文。" },
+              { t: "也", p: "yě", m: "语气助词（表原因）。", tag: "助词·补充注", note: "句末语气词，强调螃蟹无处容身的根本原因在于浮躁。" },
+              "。"
+            ]
+          }
+        ]
+      }
+    ];
+
+    let viewMode = "flow";
+    let showKeys = true;
+    let showParaTrans = false;
+    const fontSizes = [
+      { label: "小", cls: "fs-0" },
+      { label: "中", cls: "fs-1" },
+      { label: "大", cls: "fs-2" },
+      { label: "特大", cls: "fs-3" }
+    ];
+    let fontIdx = 2;
+    let flatWords = [];
+    let activeIdx = -1;
+    const visitedSet = new Set();
+
+    const contentEl = document.getElementById("content");
+    const popoverEl = document.getElementById("popover");
+    const popWord = document.getElementById("popWord");
+    const popPinyin = document.getElementById("popPinyin");
+    const popTag = document.getElementById("popTag");
+    const popMeaning = document.getElementById("popMeaning");
+    const popNoteTitle = document.getElementById("popNoteTitle");
+    const popNote = document.getElementById("popNote");
+    const popSentTrans = document.getElementById("popSentTrans");
+    const popPos = document.getElementById("popPos");
+    const popPrev = document.getElementById("popPrev");
+    const popNext = document.getElementById("popNext");
+    const visitedCountEl = document.getElementById("visitedCount");
+    const totalCountEl = document.getElementById("totalCount");
+
+    function render() {
+      flatWords = [];
+      contentEl.innerHTML = "";
+      contentEl.classList.toggle("highlight-keys", showKeys);
+
+      DATA.forEach((para) => {
+        const card = document.createElement("section");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "para-head";
+        head.innerHTML = `<h2 class="para-title">${para.title}</h2><span class="para-summary">${para.summary}</span>`;
+        card.appendChild(head);
+
+        if (viewMode === "flow") {
+          const textBox = document.createElement("div");
+          textBox.className = "flow-text " + fontSizes[fontIdx].cls;
+          para.sentences.forEach((sent) => {
+            const span = document.createElement("span");
+            sent.tokens.forEach((tok) => {
+              if (typeof tok === "string") {
+                span.appendChild(document.createTextNode(tok));
+              } else {
+                const idx = flatWords.length;
+                const btn = createWordButton(tok, idx);
+                flatWords.push({ btn, tok, sentTrans: sent.trans });
+                span.appendChild(btn);
+              }
+            });
+            textBox.appendChild(span);
+          });
+          card.appendChild(textBox);
+
+          if (showParaTrans) {
+            const tr = document.createElement("div");
+            tr.className = "para-trans";
+            tr.innerHTML = `<span class="para-trans-label">整段译文</span>` + para.sentences.map(s => s.trans).join("");
+            card.appendChild(tr);
+          }
+        } else {
+          para.sentences.forEach((sent) => {
+            const row = document.createElement("div");
+            row.className = "sent-row";
+            const orig = document.createElement("div");
+            orig.className = fontSizes[fontIdx].cls;
+            sent.tokens.forEach((tok) => {
+              if (typeof tok === "string") {
+                orig.appendChild(document.createTextNode(tok));
+              } else {
+                const idx = flatWords.length;
+                const btn = createWordButton(tok, idx);
+                flatWords.push({ btn, tok, sentTrans: sent.trans });
+                orig.appendChild(btn);
+              }
+            });
+            const tr = document.createElement("div");
+            tr.className = "sent-trans";
+            tr.textContent = sent.trans;
+            row.appendChild(orig);
+            row.appendChild(tr);
+            card.appendChild(row);
+          });
+        }
+
+        contentEl.appendChild(card);
+      });
+
+      totalCountEl.textContent = flatWords.length;
+      if (activeIdx >= 0 && activeIdx < flatWords.length) {
+        selectWord(activeIdx, false);
+      }
+    }
+
+    function createWordButton(tok, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "word-btn" + (tok.key ? " is-key" : "") + (visitedSet.has(idx) ? " is-visited" : "");
+      btn.textContent = tok.t;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectWord(idx, true);
+      });
+      return btn;
+    }
+
+    function selectWord(idx, scrollIfNeeded) {
+      if (idx < 0 || idx >= flatWords.length) return;
+      if (activeIdx >= 0 && flatWords[activeIdx]) {
+        flatWords[activeIdx].btn.classList.remove("is-active");
+      }
+      activeIdx = idx;
+      visitedSet.add(idx);
+      visitedCountEl.textContent = visitedSet.size;
+
+      const item = flatWords[idx];
+      item.btn.classList.add("is-active", "is-visited");
+
+      if (scrollIfNeeded) {
+        const rect = item.btn.getBoundingClientRect();
+        if (rect.top < 60 || rect.bottom > window.innerHeight - 180) {
+          item.btn.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      popWord.textContent = item.tok.t;
+      popPinyin.textContent = item.tok.p ? `[${item.tok.p}]` : "";
+      popTag.textContent = item.tok.tag || "详注";
+      popMeaning.textContent = item.tok.m;
+      popNoteTitle.textContent = item.tok.key ? "考点与详注" : "补充注释";
+      popNote.textContent = item.tok.note || item.tok.m;
+      popSentTrans.textContent = item.sentTrans;
+      popPos.textContent = `${idx + 1} / ${flatWords.length}`;
+      popPrev.disabled = idx === 0;
+      popNext.disabled = idx === flatWords.length - 1;
+
+      popoverEl.classList.remove("hidden");
+      positionPopover(item.btn);
+    }
+
+    function positionPopover(anchor) {
+      const rect = anchor.getBoundingClientRect();
+      const popRect = popoverEl.getBoundingClientRect();
+      const margin = 12;
+
+      if (window.innerWidth < 540) {
+        popoverEl.style.left = "50%";
+        popoverEl.style.top = "auto";
+        popoverEl.style.bottom = "12px";
+        popoverEl.style.transform = "translateX(-50%)";
+        return;
+      }
+
+      popoverEl.style.transform = "none";
+      popoverEl.style.bottom = "auto";
+      let left = rect.left + rect.width / 2 - popRect.width / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+      let top = rect.bottom + 10;
+      if (top + popRect.height > window.innerHeight - margin) {
+        top = rect.top - popRect.height - 10;
+      }
+      if (top < margin) top = margin;
+
+      popoverEl.style.left = `${left}px`;
+      popoverEl.style.top = `${top}px`;
+    }
+
+    function closePopover() {
+      popoverEl.classList.add("hidden");
+      if (activeIdx >= 0 && flatWords[activeIdx]) {
+        flatWords[activeIdx].btn.classList.remove("is-active");
+      }
+      activeIdx = -1;
+    }
+
+    document.getElementById("popClose").addEventListener("click", closePopover);
+    popPrev.addEventListener("click", (e) => { e.stopPropagation(); selectWord(activeIdx - 1, true); });
+    popNext.addEventListener("click", (e) => { e.stopPropagation(); selectWord(activeIdx + 1, true); });
+
+    document.addEventListener("click", (e) => {
+      if (!popoverEl.classList.contains("hidden") && !popoverEl.contains(e.target)) closePopover();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (popoverEl.classList.contains("hidden")) return;
+      if (e.key === "Escape") closePopover();
+      if (e.key === "ArrowLeft" && activeIdx > 0) selectWord(activeIdx - 1, true);
+      if (e.key === "ArrowRight" && activeIdx < flatWords.length - 1) selectWord(activeIdx + 1, true);
+    });
+
+    window.addEventListener("resize", () => {
+      if (!popoverEl.classList.contains("hidden") && activeIdx >= 0 && flatWords[activeIdx]) {
+        positionPopover(flatWords[activeIdx].btn);
+      }
+    });
+
+    const modeFlowBtn = document.getElementById("modeFlow");
+    const modeSentBtn = document.getElementById("modeSentence");
+    const toggleParaTransBtn = document.getElementById("toggleParaTrans");
+
+    modeFlowBtn.addEventListener("click", () => {
+      viewMode = "flow";
+      modeFlowBtn.classList.add("active");
+      modeSentBtn.classList.remove("active");
+      toggleParaTransBtn.classList.remove("hidden");
+      closePopover();
+      render();
+    });
+    modeSentBtn.addEventListener("click", () => {
+      viewMode = "sentence";
+      modeSentBtn.classList.add("active");
+      modeFlowBtn.classList.remove("active");
+      toggleParaTransBtn.classList.add("hidden");
+      closePopover();
+      render();
+    });
+
+    const toggleKeysBtn = document.getElementById("toggleKeys");
+    toggleKeysBtn.addEventListener("click", () => {
+      showKeys = !showKeys;
+      toggleKeysBtn.textContent = showKeys ? "考点高亮：开" : "考点高亮：关";
+      contentEl.classList.toggle("highlight-keys", showKeys);
+    });
+
+    toggleParaTransBtn.addEventListener("click", () => {
+      showParaTrans = !showParaTrans;
+      toggleParaTransBtn.textContent = showParaTrans ? "隐藏段落译文" : "显示段落译文";
+      closePopover();
+      render();
+    });
+
+    const fontLabel = document.getElementById("fontLabel");
+    document.getElementById("fontMinus").addEventListener("click", () => {
+      if (fontIdx > 0) { fontIdx--; fontLabel.textContent = fontSizes[fontIdx].label; closePopover(); render(); }
+    });
+    document.getElementById("fontPlus").addEventListener("click", () => {
+      if (fontIdx < fontSizes.length - 1) { fontIdx++; fontLabel.textContent = fontSizes[fontIdx].label; closePopover(); render(); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
